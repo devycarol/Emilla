@@ -58,9 +58,6 @@ final class AssistViewModel extends ViewModel {
     @Nullable
     private EnumSet<Chime> mSuppressedChimes = null;
 
-    @Deprecated // Todo: use what the 'modern' navigation system wants instead of KEYCODE_BACK.
-    private boolean mDontTryCancel = false;
-
     private AssistViewModel(Context appContext) {
         super();
 
@@ -100,22 +97,9 @@ final class AssistViewModel extends ViewModel {
             mChimer.chime(mAppContext, chime);
         } else {
             mSuppressedChimes.remove(chime);
-
             if (mSuppressedChimes.isEmpty()) {
                 mSuppressedChimes = null;
             }
         }
-    }
-
-    public void suppressBackCancellation() {
-        mDontTryCancel = true;
-    }
-
-    public boolean askTryCancel() {
-        if (mDontTryCancel) {
-            mDontTryCancel = false;
-            return false;
-        }
-        return true;
     }
 }

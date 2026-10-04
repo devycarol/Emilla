@@ -123,8 +123,6 @@ public interface Feedback {
         return act -> {
             if (newTask) {
                 intent.addFlags(FLAG_ACTIVITY_NEW_TASK);
-            } else {
-                act.suppressBackCancellation();
             }
             act.startActivity(intent);
         };

@@ -4,8 +4,6 @@ import static android.content.Intent.ACTION_ASSIST;
 import static android.content.Intent.ACTION_VOICE_COMMAND;
 import static android.view.KeyEvent.ACTION_UP;
 import static android.view.KeyEvent.KEYCODE_BACK;
-import static android.view.KeyEvent.KEYCODE_MENU;
-import static android.view.KeyEvent.KEYCODE_SEARCH;
 import static net.emilla.chime.Chime.EXIT;
 import static net.emilla.chime.Chime.PEND;
 import static net.emilla.chime.Chime.RESUME;
@@ -139,7 +137,11 @@ public final class AssistActivity
         if (mVm.dataVisible) {
             showDataField();
         }
-        mBinding.getRoot().setOnClickListener(v -> cancelIfWarranted());
+        mBinding.getRoot().setOnClickListener(v -> {
+            if (shouldCancel()) {
+                cancel();
+            }
+        });
         mBinding.dataButton.setOnClickListener(v -> {
             if (mBinding.dataFieldFrame.getVisibility() != View.VISIBLE) {
                 focusDataField();
@@ -480,13 +482,38 @@ public final class AssistActivity
         }
 
         switch (keyCode) {
-        case KEYCODE_BACK -> cancelIfWarranted(); // todo config? command history?
-        case KEYCODE_MENU -> mMenuKeyAction.perform();
-        case KEYCODE_SEARCH -> take(Feedback.give()); // todo config
+        case KeyEvent.KEYCODE_BACK -> {
+            if (shouldCancel()) {
+                cancel();
+            } else {
+                take(Feedback.offer(cancelDialog()));
+            }
+        }
+        case KeyEvent.KEYCODE_MENU -> mMenuKeyAction.perform();
+        case KeyEvent.KEYCODE_SEARCH -> take(Feedback.give()); // todo config
         default -> {
             return false;
-        }}
+        }
+        }
         return true;
+    }
+
+    private AlertDialog.Builder cancelDialog() {
+        return Dialogs.base(
+            this,
+            R.string.exit,
+            R.string.dlg_msg_exit,
+            android.R.string.cancel
+        ).setPositiveButton(
+            R.string.leave,
+            (dlg, which) -> cancel()
+        ).setOnKeyListener((dlg, keyCode, event) -> {
+            if (keyCode == KEYCODE_BACK && event.getAction() == ACTION_UP) {
+                cancel();
+                return true;
+            }
+            return false;
+        });
     }
 
     @Override
@@ -499,6 +526,8 @@ public final class AssistActivity
                 // TODO: the launch fail bug is caused by focus stealing
                 cancel();
             } else if (!mVm.dialogOpen) {
+                // Todo lol: this sound plays if the command field has text and
+                //  you swipe the assistant away in the recents.
                 chime(PEND);
             }
         }
@@ -625,11 +654,6 @@ public final class AssistActivity
         mVm.suppressChime(chime);
     }
 
-    @Deprecated
-    public void suppressBackCancellation() {
-        mVm.suppressBackCancellation();
-    }
-
     public void setManual(@Nullable AlertDialog manual) {
         mManual = manual;
     }
@@ -673,36 +697,6 @@ public final class AssistActivity
         mBinding.getRoot().setEnabled(true);
         mBinding.submitButton.setEnabled(true);
         mVm.dialogOpen = false;
-    }
-
-    private void cancelIfWarranted() {
-        if (!mVm.askTryCancel()) {
-            return;
-        }
-
-        if (shouldCancel()) {
-            cancel();
-        } else {
-            take(Feedback.offer(cancelDialog()));
-        }
-    }
-
-    private AlertDialog.Builder cancelDialog() {
-        return Dialogs.base(
-            this,
-            R.string.exit,
-            R.string.dlg_msg_exit,
-            android.R.string.cancel
-        ).setPositiveButton(
-            R.string.leave,
-            (dlg, which) -> cancel()
-        ).setOnKeyListener((dlg, keyCode, event) -> {
-            if (keyCode == KEYCODE_BACK && event.getAction() == ACTION_UP) {
-                cancel();
-                return true;
-            }
-            return false;
-        });
     }
 
     public void prepareForDialog() {

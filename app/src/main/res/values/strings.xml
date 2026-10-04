@@ -665,7 +665,7 @@
     <string name="dialog_command">Select command</string>
 
     <!-- The user may use the back button or gesture to confirm the exit dialog. -->
-    <string name="dlg_msg_exit">"You may 'back' to confirm."</string>
+    <string name="dlg_msg_exit">"You can 'back' again to confirm."</string>
 
     <string name="dlg_msg_perm_denial">Permission is denied, but you can allow it in settings.</string>
 
