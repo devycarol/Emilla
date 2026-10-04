@@ -8,11 +8,14 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import net.emilla.R;
 
 public final class SettingsActivity extends AppCompatActivity {
+    private AppBarConfiguration mAppBarConfiguration;
+
     public SettingsActivity() {
         super(R.layout.activity_settings);
     }
@@ -32,6 +35,24 @@ public final class SettingsActivity extends AppCompatActivity {
             .findFragmentById(R.id.settings_nav_host)
         ;
         var controller = host.getNavController();
-        NavigationUI.setupActionBarWithNavController(this, controller);
+        mAppBarConfiguration = new AppBarConfiguration.Builder(
+            controller.getGraph()
+        ).build();
+        NavigationUI.setupActionBarWithNavController(
+            this,
+            controller,
+            mAppBarConfiguration
+        );
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        var host = (NavHostFragment) getSupportFragmentManager()
+            .findFragmentById(R.id.settings_nav_host)
+        ;
+        var controller = host.getNavController();
+        return NavigationUI.navigateUp(controller, mAppBarConfiguration)
+            || super.onSupportNavigateUp()
+        ;
     }
 }
