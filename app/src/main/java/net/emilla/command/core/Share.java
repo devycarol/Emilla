@@ -5,7 +5,6 @@ import static android.content.Intent.EXTRA_TEXT;
 import static net.emilla.chime.Chime.RESUME;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 
 import net.emilla.Feedback;
@@ -20,7 +19,6 @@ import net.emilla.command.EmillaCommand;
 import net.emilla.content.receive.AppChoiceReceiver;
 import net.emilla.datafield.DataDirective;
 import net.emilla.datafield.DataField;
-import net.emilla.util.Apps;
 import net.emilla.util.Intents;
 import net.emilla.util.MimeType;
 import net.emilla.util.MimeTypes;
@@ -29,10 +27,6 @@ import net.emilla.wadget.ActionSurface;
 import java.util.ArrayList;
 
 final class Share extends EmillaCommand implements AppChoiceReceiver {
-    public static boolean possible(PackageManager pm) {
-        return Apps.canDo(pm, Intents.send(MimeTypes.PLAIN_TEXT));
-    }
-
     @Deprecated
     private final AssistActivity mActivity;
     private final FileFetcher mFileFetcher;

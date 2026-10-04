@@ -4,7 +4,6 @@ import static android.content.Intent.ACTION_CALL;
 import static net.emilla.chime.Chime.SUCCEED;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 
 import net.emilla.Feedback;
@@ -15,18 +14,12 @@ import net.emilla.activity.AssistActivity;
 import net.emilla.annotation.internal;
 import net.emilla.command.EmillaCommand;
 import net.emilla.contact.fragment.ContactPhonesFragment;
-import net.emilla.util.Apps;
 import net.emilla.util.Contacts;
 import net.emilla.util.Dialogs;
-import net.emilla.util.Features;
 import net.emilla.util.Permission;
 import net.emilla.wadget.ActionSurface;
 
 final class Call extends EmillaCommand {
-    public static boolean possible(PackageManager pm) {
-        return Features.phone(pm) || Apps.canDo(pm, makeIntent(""));
-    }
-
     private final ContactPhonesFragment mContactsFragment
         = ContactPhonesFragment.newInstance(false)
     ;

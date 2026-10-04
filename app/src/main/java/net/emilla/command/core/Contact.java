@@ -4,7 +4,6 @@ import static android.content.Intent.EXTRA_STREAM;
 import static android.content.Intent.EXTRA_TEXT;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.provider.ContactsContract.Contacts;
@@ -24,7 +23,6 @@ import net.emilla.datafield.DataDirective;
 import net.emilla.datafield.DataSubcommand;
 import net.emilla.datafield.IdSubcommand;
 import net.emilla.datafield.Subcommands;
-import net.emilla.util.Apps;
 import net.emilla.util.Dialogs;
 import net.emilla.util.Intents;
 import net.emilla.wadget.ActionSurface;
@@ -32,14 +30,6 @@ import net.emilla.wadget.ActionSurface;
 import java.util.List;
 
 final class Contact extends EmillaCommand {
-    public static boolean possible(PackageManager pm) {
-        return Apps.canDo(pm, Intents.view(Contacts.CONTENT_URI, Contacts.CONTENT_TYPE))
-            || Apps.canDo(pm, Intents.edit(Contacts.CONTENT_URI, Contacts.CONTENT_TYPE))
-            || Apps.canDo(pm, Intents.send(Contacts.CONTENT_VCARD_TYPE))
-            || Apps.canDo(pm, Intents.insert(Contacts.CONTENT_TYPE))
-        ;
-    }
-
     private sealed interface ContactAction permits Id, Create, Share {
     }
 

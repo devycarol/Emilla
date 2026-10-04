@@ -3,7 +3,6 @@ package net.emilla.command.core;
 import static android.content.Intent.ACTION_SENDTO;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 
 import androidx.annotation.Nullable;
 
@@ -18,20 +17,14 @@ import net.emilla.command.EmillaCommand;
 import net.emilla.contact.fragment.ContactPhonesFragment;
 import net.emilla.datafield.DataDirective;
 import net.emilla.datafield.DataField;
-import net.emilla.util.Apps;
 import net.emilla.util.Contacts;
 import net.emilla.util.Dialogs;
-import net.emilla.util.Features;
 import net.emilla.util.Intents;
 import net.emilla.util.Strings;
 import net.emilla.util.Uris;
 import net.emilla.wadget.ActionSurface;
 
 final class Sms extends EmillaCommand {
-    public static boolean possible(PackageManager pm) {
-        return Features.sms(pm) || Apps.canDo(pm, Intents.send(Uris.sms("")));
-    }
-
     private final ContactPhonesFragment mContactsFragment
         = ContactPhonesFragment.newInstance(true)
     ;

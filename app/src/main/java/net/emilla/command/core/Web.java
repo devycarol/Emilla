@@ -11,10 +11,6 @@ import net.emilla.wadget.ActionSurface;
 import net.emilla.web.WebsiteMap;
 
 final class Web extends EmillaCommand {
-    public static boolean possible() {
-        return true;
-    }
-
     private final WebsiteMap mWebsiteMap;
 
     @internal Web(ActionSurface surface) {

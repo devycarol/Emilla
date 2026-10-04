@@ -1,10 +1,6 @@
 package net.emilla.command.core;
 
 //final class Weather extends CategoryCommand {
-//    public static boolean possible(PackageManager pm) {
-//        return Apps.canDo(pm, Intents.categoryTask(CATEGORY_APP_WEATHER));
-//    }
-//
 //    @internal Weather(AssistActivity act) {
 //        super(act, CoreEntry.WEATHER, EditorInfo.IME_ACTION_GO);
 //    }

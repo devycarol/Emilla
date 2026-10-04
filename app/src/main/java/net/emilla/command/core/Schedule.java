@@ -1,7 +1,6 @@
 package net.emilla.command.core;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.provider.CalendarContract.Events;
 
 import androidx.annotation.Nullable;
@@ -15,7 +14,6 @@ import net.emilla.annotation.internal;
 import net.emilla.command.EmillaCommand;
 import net.emilla.datafield.DataDirective;
 import net.emilla.datafield.DataField;
-import net.emilla.util.Apps;
 import net.emilla.util.Intents;
 import net.emilla.util.MimeTypes;
 import net.emilla.wadget.ActionSurface;
@@ -24,10 +22,6 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 final class Schedule extends EmillaCommand {
-    public static boolean possible(PackageManager pm) {
-        return Apps.canDo(pm, baseIntent());
-    }
-
     // Todo: date/time range widget
     // Todo: all-day toggle
     // Todo: action buttons to select availability, access level, and

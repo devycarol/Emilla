@@ -1,7 +1,6 @@
 package net.emilla.command.core;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.provider.AlarmClock;
 
 import net.emilla.Feedback;
@@ -11,15 +10,10 @@ import net.emilla.command.EmillaCommand;
 import net.emilla.datafield.DataDirective;
 import net.emilla.datafield.DataField;
 import net.emilla.lang.Lang;
-import net.emilla.util.Apps;
 import net.emilla.util.Int;
 import net.emilla.wadget.ActionSurface;
 
 final class Timer extends EmillaCommand {
-    public static boolean possible(PackageManager pm) {
-        return Apps.canDo(pm, baseIntent());
-    }
-
     @internal Timer(ActionSurface surface) {
         super(surface, CoreEntry.TIMER);
     }

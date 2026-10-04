@@ -1,7 +1,6 @@
 package net.emilla.command.core;
 
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.provider.AlarmClock;
 
 import net.emilla.Feedback;
@@ -14,19 +13,12 @@ import net.emilla.datafield.DataField;
 import net.emilla.lang.Lang;
 import net.emilla.time.HourMinute;
 import net.emilla.time.WallTime;
-import net.emilla.util.Apps;
 import net.emilla.wadget.ActionSurface;
 import net.emilla.widget.WeekdayWidget;
 
 import java.util.ArrayList;
 
 final class Alarm extends EmillaCommand {
-    public static boolean possible(PackageManager pm) {
-        return Apps.canDo(pm, new Intent(AlarmClock.ACTION_SHOW_ALARMS))
-            || Apps.canDo(pm, new Intent(AlarmClock.ACTION_SET_ALARM))
-        ;
-    }
-
     private final WeekdayWidget mWeekdays = WeekdayWidget.COOKED;
 
     @internal Alarm(ActionSurface surface) {
