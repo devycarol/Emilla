@@ -1,6 +1,5 @@
 <resources>
     <!-- Common strings -->
-    <string name="exit">Exit</string>
     <string name="leave">Leave</string>
     <!-- Generic error title. Should match @android:string/error_message_title -->
     <string name="error">Error</string>
@@ -663,9 +662,6 @@
     <string name="dlg_yes_tasker_external_access_settings">Tasker settings</string>
 
     <string name="dialog_command">Select command</string>
-
-    <!-- The user may use the back button or gesture to confirm the exit dialog. -->
-    <string name="dlg_msg_exit">"You can 'back' again to confirm."</string>
 
     <string name="dlg_msg_perm_denial">Permission is denied, but you can allow it in settings.</string>
 

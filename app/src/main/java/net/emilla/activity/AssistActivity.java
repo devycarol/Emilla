@@ -2,8 +2,6 @@ package net.emilla.activity;
 
 import static android.content.Intent.ACTION_ASSIST;
 import static android.content.Intent.ACTION_VOICE_COMMAND;
-import static android.view.KeyEvent.ACTION_UP;
-import static android.view.KeyEvent.KEYCODE_BACK;
 import static net.emilla.chime.Chime.EXIT;
 import static net.emilla.chime.Chime.PEND;
 import static net.emilla.chime.Chime.RESUME;
@@ -58,7 +56,6 @@ import net.emilla.file.Folder;
 import net.emilla.lang.Lang;
 import net.emilla.permission.PermissionRetriever;
 import net.emilla.run.BugFailure;
-import net.emilla.util.Dialogs;
 import net.emilla.util.Views;
 import net.emilla.wadget.ActionSurface;
 import net.emilla.widget.ActionButton;
@@ -482,13 +479,7 @@ public final class AssistActivity
         }
 
         switch (keyCode) {
-        case KeyEvent.KEYCODE_BACK -> {
-            if (shouldCancel()) {
-                cancel();
-            } else {
-                take(Feedback.offer(cancelDialog()));
-            }
-        }
+        case KeyEvent.KEYCODE_BACK -> cancel();
         case KeyEvent.KEYCODE_MENU -> mMenuKeyAction.perform();
         case KeyEvent.KEYCODE_SEARCH -> take(Feedback.give()); // todo config
         default -> {
@@ -496,24 +487,6 @@ public final class AssistActivity
         }
         }
         return true;
-    }
-
-    private AlertDialog.Builder cancelDialog() {
-        return Dialogs.base(
-            this,
-            R.string.exit,
-            R.string.dlg_msg_exit,
-            android.R.string.cancel
-        ).setPositiveButton(
-            R.string.leave,
-            (dlg, which) -> cancel()
-        ).setOnKeyListener((dlg, keyCode, event) -> {
-            if (keyCode == KEYCODE_BACK && event.getAction() == ACTION_UP) {
-                cancel();
-                return true;
-            }
-            return false;
-        });
     }
 
     @Override
