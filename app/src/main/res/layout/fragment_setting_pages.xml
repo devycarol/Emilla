@@ -14,6 +14,8 @@
     >
         <TextView
             android:id="@+id/layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:layout_margin="@dimen/margin_narrow_half"
@@ -24,6 +26,8 @@
         />
         <TextView
             android:id="@+id/system"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:layout_margin="@dimen/margin_narrow_half"
@@ -34,6 +38,8 @@
         />
         <TextView
             android:id="@+id/behavior"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:layout_margin="@dimen/margin_narrow_half"
@@ -44,6 +50,8 @@
         />
         <TextView
             android:id="@+id/commands"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:layout_margin="@dimen/margin_narrow_half"
