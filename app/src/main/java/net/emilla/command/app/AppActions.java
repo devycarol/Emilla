@@ -9,6 +9,7 @@ import net.emilla.R;
 import net.emilla.command.ImeAction;
 import net.emilla.util.Apps;
 import net.emilla.util.Intents;
+import net.emilla.util.TaskerIntent;
 
 public final class AppActions {
     public static final int FLAG_TASKER         = 0x8;
@@ -21,6 +22,10 @@ public final class AppActions {
         String pkg,
         @Nullable KnownApp known
     ) {
+        if (pkg.equals(TaskerIntent.TASKER_PACKAGE_MARKET)) {
+            return FLAG_TASKER;
+        }
+
         int mask = known != null
             ? known.actionMask
             : ~0
