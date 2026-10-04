@@ -9,6 +9,7 @@ import net.emilla.annotation.internal;
 import net.emilla.lang.Lang;
 import net.emilla.trie.PhraseTree;
 import net.emilla.trie.PrefixResult;
+import net.emilla.wadget.ActionSurface;
 
 public final class CommandMap {
     private final PhraseTree<CommandYielder> mPhraseTree;
@@ -29,11 +30,11 @@ public final class CommandMap {
         return PrefixResult.toEmillaCommand(act, get);
     }
 
-    public EmillaCommand getDefault(AssistActivity act) {
-        return mDefaultYielder.command(act);
+    public EmillaCommand getDefault(ActionSurface surface) {
+        return mDefaultYielder.command(surface);
     }
 
-    public EmillaCommand getDefault(AssistActivity act, String fullCommand) {
-        return mDefaultYielder.command(act, fullCommand);
+    public EmillaCommand getDefault(ActionSurface surface, String fullCommand) {
+        return mDefaultYielder.command(surface, fullCommand);
     }
 }

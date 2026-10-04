@@ -7,11 +7,11 @@ import androidx.annotation.Nullable;
 
 import net.emilla.Feedback;
 import net.emilla.R;
-import net.emilla.activity.AssistActivity;
+import net.emilla.wadget.ActionSurface;
 
 public enum ResultLaunchers {;
     public static <I> boolean tryLaunch(
-        AssistActivity act,
+        ActionSurface surface,
         ActivityResultLauncher<I> launcher,
         @Nullable I input
     ) {
@@ -19,7 +19,7 @@ public enum ResultLaunchers {;
             launcher.launch(input);
             return true;
         } catch (ActivityNotFoundException e) {
-            act.take(Feedback.fail(R.string.error, R.string.error_no_app));
+            surface.take(Feedback.fail(R.string.error, R.string.error_no_app));
             return false;
         }
     }

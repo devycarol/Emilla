@@ -17,12 +17,12 @@ public final class DuplicateCommand extends EmillaCommand {
     private final String[] mLabels;
 
     public DuplicateCommand(
-        AssistActivity act,
+        ActionSurface surface,
         CommandYielder[] yielders,
         @Nullable String instruction
     ) {
         super(
-            act,
+            surface,
             new DuplicateParams(),
             R.string.summary_duplicate,
             R.string.manual_duplicate,
@@ -30,14 +30,14 @@ public final class DuplicateCommand extends EmillaCommand {
         );
 
         mCommands = Arrays.stream(yielders)
-            .map(yielder -> yielder.command(act))
+            .map(yielder -> yielder.command(surface))
             .toArray(EmillaCommand[]::new)
         ;
         mLabels = Arrays.stream(mCommands)
             .map(cmd -> cmd.name)
             .toArray(String[]::new)
         ;
-        instruct(act, instruction);
+        instruct(surface, instruction);
     }
 
     @Override

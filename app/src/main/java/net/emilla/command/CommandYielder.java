@@ -2,7 +2,6 @@ package net.emilla.command;
 
 import androidx.annotation.Nullable;
 
-import net.emilla.activity.AssistActivity;
 import net.emilla.wadget.ActionSurface;
 
 public abstract class CommandYielder {
@@ -22,11 +21,11 @@ public abstract class CommandYielder {
     }
 
     public final EmillaCommand command(
-        AssistActivity act,
+        ActionSurface surface,
         @Nullable String instruction
     ) {
-        EmillaCommand command = command(act);
-        command.instruct(act, instruction);
+        EmillaCommand command = command(surface);
+        command.instruct(surface, instruction);
         return command;
     }
 }
