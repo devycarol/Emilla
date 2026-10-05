@@ -84,6 +84,10 @@ public enum SettingVals {;
         return prefs.getString("motd", res.getString(R.string.welcome_message));
     }
 
+    public static boolean hideContactInformation(SharedPreferences prefs) {
+        return prefs.getBoolean("hide_contact_information", false);
+    }
+
     public static boolean showCursorStartButton(SharedPreferences prefs) {
         return prefs.getBoolean("show_cursor_start_button", false);
         // Todo: put these in an editor.

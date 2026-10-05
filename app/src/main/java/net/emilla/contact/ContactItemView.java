@@ -161,7 +161,7 @@ public final class ContactItemView extends LinearLayout {
         );
     }
 
-    public void setContactDetail(String detail) {
+    public void setContactDetail(CharSequence detail) {
         TextView detailBox = findViewById(R.id.ctct_detail);
         detailBox.setText(detail);
         detailBox.setVisibility(View.VISIBLE);

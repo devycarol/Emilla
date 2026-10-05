@@ -88,7 +88,9 @@
 
     <!-- General settings -->
     <string name="pref_favorites">Favorite commands</string>
-    <string name="smry_favorites">Shortcuts for your favorite actions</string>
+    <string name="summary_favorites">Shortcuts for your favorite actions</string>
+    <string name="pref_hide_contact_info">Hide contact information</string>
+    <string name="summary_hide_contact_info">Don\'t show phone numbers or email addresses in contact lists</string>
     <string name="pref_pomo_default_work">Default Pomodoro work memo</string>
     <string name="pref_pomo_default_break">Default Pomodoro break memo</string>
 

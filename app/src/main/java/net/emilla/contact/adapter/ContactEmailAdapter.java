@@ -7,15 +7,18 @@ import android.provider.ContactsContract.CommonDataKinds.Email;
 import android.provider.ContactsContract.RawContacts;
 import android.view.View;
 
+import androidx.preference.PreferenceManager;
+
+import net.emilla.config.SettingVals;
 import net.emilla.contact.ContactItemView;
 import net.emilla.lang.Lang;
 
 public final class ContactEmailAdapter extends ContactCursorAdapter {
     private static final String[] ADD_COLS = {
-            RawContacts.CONTACT_ID,
-            Email.ADDRESS,
-            Email.TYPE,
-            Email.LABEL,
+        RawContacts.CONTACT_ID,
+        Email.ADDRESS,
+        Email.TYPE,
+        Email.LABEL,
     };
 
     private static final String[] PROJECTION = projection(ADD_COLS);
@@ -25,8 +28,12 @@ public final class ContactEmailAdapter extends ContactCursorAdapter {
     public static final int INDEX_TYPE = PROJECTION.length - 2;
     public static final int INDEX_LABEL = PROJECTION.length - 1;
 
+    private final boolean mHideContactInfo;
+
     public ContactEmailAdapter(Context ctx) {
         super(ctx);
+        var prefs = PreferenceManager.getDefaultSharedPreferences(ctx);
+        mHideContactInfo = SettingVals.hideContactInformation(prefs);
     }
 
     @Override
@@ -47,15 +54,26 @@ public final class ContactEmailAdapter extends ContactCursorAdapter {
     @Override
     public void bindView(View view, Context ctx, Cursor cur) {
         var item = (ContactItemView) view;
-        item.setContactInfo(cur.getLong(INDEX_CONTACT_ID), cur.getString(INDEX_KEY),
-                cur.getString(INDEX_NAME), cur.getString(INDEX_PHOTO), cur.getInt(INDEX_STARRED) != 0);
-
-        int type = cur.getInt(INDEX_TYPE);
-        String customLabel = cur.getString(INDEX_LABEL);
-
-        CharSequence typeText = Email.getTypeLabel(this.resources, type, customLabel);
-        String address = cur.getString(INDEX_ADDRESS);
-
-        item.setContactDetail(Lang.colonConcat(this.resources, typeText, address));
+        item.setContactInfo(
+            cur.getLong(INDEX_CONTACT_ID),
+            cur.getString(INDEX_KEY),
+            cur.getString(INDEX_NAME),
+            cur.getString(INDEX_PHOTO),
+            cur.getInt(INDEX_STARRED) != 0
+        );
+        CharSequence typeText = Email.getTypeLabel(
+            this.resources,
+            cur.getInt(INDEX_TYPE),
+            cur.getString(INDEX_LABEL)
+        );
+        CharSequence detail = mHideContactInfo
+            ? typeText
+            : Lang.colonConcat(
+                this.resources,
+                typeText,
+                cur.getString(INDEX_ADDRESS)
+            )
+        ;
+        item.setContactDetail(detail);
     }
 }
