@@ -7,11 +7,6 @@
         app:useSimpleSummaryProvider="true" />
     <!--Todo: add a reset button-->
 
-    <SwitchPreference
-        app:defaultValue="false"
-        app:key="always_show_data"
-        app:title="@string/pref_always_show_data" />
-
     <Preference
         app:key="favorite_commands"
         app:summary="@string/smry_favorites"

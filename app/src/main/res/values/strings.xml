@@ -89,7 +89,6 @@
     <!-- General settings -->
     <string name="pref_favorites">Favorite commands</string>
     <string name="smry_favorites">Shortcuts for your favorite actions</string>
-    <string name="pref_always_show_data">Always show data field</string>
     <string name="pref_pomo_default_work">Default Pomodoro work memo</string>
     <string name="pref_pomo_default_break">Default Pomodoro break memo</string>
 
