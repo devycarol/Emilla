@@ -76,12 +76,13 @@ public final class TtsFragment extends ActionBox {
 
     @Override
     public void onDestroyView() {
-        mQueuedPhrase = null;
+        mBinding = null;
         if (mTts != null) {
             mTts.stop();
             mTts.shutdown();
             mTts = null;
         }
+        mQueuedPhrase = null;
         mReady = TriResult.WAITING;
         super.onDestroyView();
     }

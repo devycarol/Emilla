@@ -68,4 +68,10 @@ public final class FieldsFragment extends ActionBox {
 
         return field.getText().toString();
     }
+
+    @Override
+    public void onDestroyView() {
+        mBinding = null;
+        super.onDestroyView();
+    }
 }

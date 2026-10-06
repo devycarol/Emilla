@@ -508,8 +508,8 @@ public final class AssistActivity
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
         AppChoiceRetriever.AppChooserBroadcastReceiver.deleteRetriever();
+        super.onDestroy();
     }
 
     /*=========*

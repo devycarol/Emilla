@@ -79,6 +79,13 @@ public final class ListFileFragment extends ActionBox {
         }
     }
 
+    @Override
+    public void onDestroyView() {
+        mBinding = null;
+        mAdapter = null;
+        super.onDestroyView();
+    }
+
     private void switchFile() {
         var act = (AssistActivity) requireActivity();
 

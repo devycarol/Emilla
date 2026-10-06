@@ -45,4 +45,10 @@ public final class SettingPagesFragment extends Fragment {
             startActivity(Intents.me(act, AssistActivity.class));
         });
     }
+
+    @Override
+    public void onDestroyView() {
+        mBinding = null;
+        super.onDestroyView();
+    }
 }

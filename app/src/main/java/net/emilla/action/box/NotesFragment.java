@@ -83,6 +83,13 @@ public final class NotesFragment extends ActionBox implements Gadget {
         }
     }
 
+    @Override
+    public void onDestroyView() {
+        mBinding = null;
+        mAdapter = null;
+        super.onDestroyView();
+    }
+
     private void switchFolder() {
         var act = (AssistActivity) requireActivity();
 
