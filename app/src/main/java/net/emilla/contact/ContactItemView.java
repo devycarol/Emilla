@@ -175,6 +175,7 @@ public final class ContactItemView extends LinearLayout {
         //  visual retentions are 1:1 with what is actually yielded by `selectedContacts()`
         //  bottom line: enforce a sensible, consistent behavior.
         mSelected = selected;
+        setActivated(selected);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             setStateDesc();
         }

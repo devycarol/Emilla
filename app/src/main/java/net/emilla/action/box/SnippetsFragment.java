@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import net.emilla.Feedback;
@@ -38,11 +37,6 @@ public final class SnippetsFragment extends ActionBox implements Gadget {
 
         var act = (AssistActivity) requireActivity();
         var recycler = (RecyclerView) view;
-
-        var manager = new LinearLayoutManager(act);
-        manager.setReverseLayout(true);
-
-        recycler.setLayoutManager(manager);
 
         var inflater = act.getLayoutInflater();
         mPrefs = act.getSharedPreferences();

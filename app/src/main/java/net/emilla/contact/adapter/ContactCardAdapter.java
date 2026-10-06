@@ -41,6 +41,6 @@ public final class ContactCardAdapter extends ContactCursorAdapter {
             cur.getString(INDEX_PHOTO),
             cur.getInt(INDEX_STARRED) != 0
         );
-        item.setSelected(true);
+        item.markSelected(true);
     }
 }

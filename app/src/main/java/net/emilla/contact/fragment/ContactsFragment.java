@@ -8,14 +8,8 @@ import android.os.Bundle;
 import android.provider.ContactsContract.Contacts;
 import android.util.SparseBooleanArray;
 import android.view.View;
-import android.widget.AbsListView;
-import android.widget.AdapterView;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ListView;
 
 import androidx.annotation.Nullable;
-import androidx.cursoradapter.widget.CursorAdapter;
 import androidx.loader.app.LoaderManager;
 import androidx.loader.content.CursorLoader;
 import androidx.loader.content.Loader;
@@ -27,19 +21,18 @@ import net.emilla.activity.AssistActivity;
 import net.emilla.contact.ContactItemView;
 import net.emilla.contact.MultiSearch;
 import net.emilla.contact.adapter.ContactCursorAdapter;
+import net.emilla.databinding.FragmentContactsBinding;
 import net.emilla.util.Intents;
 import net.emilla.util.Permission;
 import net.emilla.wadget.ActionSurface;
 
+import java.util.ArrayList;
+
 public abstract class ContactsFragment<T> extends ActionBox implements
     Gadget,
-    LoaderManager.LoaderCallbacks<Cursor>,
-    AdapterView.OnItemClickListener,
-    AdapterView.OnItemLongClickListener
+    LoaderManager.LoaderCallbacks<Cursor>
 {
-    private /*late*/ ListView mContactList;
-    private /*late*/ LinearLayout mPermissionContainer;
-    private /*late*/ Button mPermissionButton;
+    private FragmentContactsBinding mBinding;
 
     private /*late*/ ContactCursorAdapter mCursorAdapter;
     @Nullable
@@ -62,10 +55,7 @@ public abstract class ContactsFragment<T> extends ActionBox implements
     @Override
     public final void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         mHasMultiSelect = requireArguments().getBoolean("multiSelect");
-
-        mContactList = view.findViewById(R.id.ctct_list);
-        mPermissionContainer = view.findViewById(R.id.ctct_permission_container);
-        mPermissionButton = view.findViewById(R.id.ctct_permission_btn);
+        mBinding = FragmentContactsBinding.bind(view);
 
         if (Permission.CONTACTS.has(requireContext())) {
             populateContacts();
@@ -74,14 +64,20 @@ public abstract class ContactsFragment<T> extends ActionBox implements
         }
     }
 
+    @Override
+    public void onDestroyView() {
+        mBinding = null;
+        super.onDestroyView();
+    }
+
     private void deactivateContacts() {
-        mContactList.setVisibility(View.GONE);
-        mPermissionContainer.setVisibility(View.VISIBLE);
-        mPermissionButton.setOnClickListener(v -> {
+        mBinding.contactList.setVisibility(View.GONE);
+        mBinding.permissionContainer.setVisibility(View.VISIBLE);
+        mBinding.permissionButton.setOnClickListener(v -> {
             var act = (AssistActivity) requireActivity();
             Permission.CONTACTS.with(
-                act, this::activateContacts,
-
+                act,
+                this::activateContacts,
                 () -> startActivity(Intents.appInfo()),
                 () -> act.chime(RESUME)
             );
@@ -89,24 +85,19 @@ public abstract class ContactsFragment<T> extends ActionBox implements
     }
 
     private void activateContacts() {
-        mPermissionContainer.setVisibility(View.GONE);
-        mContactList.setVisibility(View.VISIBLE);
+        mBinding.permissionContainer.setVisibility(View.GONE);
+        mBinding.contactList.setVisibility(View.VISIBLE);
         populateContacts();
     }
 
     private void populateContacts() {
         mCursorAdapter = cursorAdapter();
+        mCursorAdapter.setHasMultiSelect(mHasMultiSelect);
 
-        int choiceMode = mHasMultiSelect
-            ? AbsListView.CHOICE_MODE_MULTIPLE
-            : AbsListView.CHOICE_MODE_SINGLE
-        ;
-        mContactList.setChoiceMode(choiceMode);
+        mCursorAdapter.setOnItemClickListener(this::onItemClick);
+        mCursorAdapter.setOnItemLongClickListener(this::onItemLongClick);
 
-        mContactList.setOnItemClickListener(this);
-        mContactList.setOnItemLongClickListener(this);
-
-        mContactList.setAdapter(mCursorAdapter);
+        mBinding.contactList.setAdapter(mCursorAdapter);
         LoaderManager.getInstance(this).initLoader(0, null, this);
     }
 
@@ -158,10 +149,14 @@ public abstract class ContactsFragment<T> extends ActionBox implements
         @Nullable String selection,
         @Nullable String[] selectionArgs
     ) {
-        return new CursorLoader(requireContext(),
-                uri, mCursorAdapter.projection(),
-                selection, selectionArgs,
-                Contacts.STARRED + ", " + Contacts.SORT_KEY_PRIMARY + " DESC");
+        return new CursorLoader(
+            requireContext(),
+            uri,
+            mCursorAdapter.projection(),
+            selection,
+            selectionArgs,
+            Contacts.STARRED + " DESC, " + Contacts.SORT_KEY_PRIMARY + " ASC"
+        );
         // Todo: prioritize results that start with the query.
     }
 
@@ -175,25 +170,19 @@ public abstract class ContactsFragment<T> extends ActionBox implements
         mCursorAdapter.swapCursor(null);
     }
 
-    @Override
-    public final void onItemClick(AdapterView<?> parent, View view, int pos, long id) {
+    private void onItemClick(View view, int pos) {
         if (mHasMultiSelect) {
             var item = (ContactItemView) view;
-            item.markSelected(mContactList.isItemChecked(pos));
+            item.markSelected(mCursorAdapter.isItemChecked(pos));
         }
-        // TODO ACC: have this feedback for single-selection as well.
-        // TODO BUG: in multi-selection, selecting 2 then deselecting 2 doesn't properly deselect
-        //  them—they still get included in selectedContacts(). All these uppercase issues probably
-        //  warrant a full rewrite of this fragment.
     }
 
-    @Override
-    public final boolean onItemLongClick(AdapterView<?> parent, View view, int pos, long id) {
-        if (!mContactList.isItemChecked(pos)) {
+    private boolean onItemLongClick(View view, int pos) {
+        if (!mCursorAdapter.isItemChecked(pos)) {
             return false;
         }
 
-        mContactList.setItemChecked(pos, false);
+        mCursorAdapter.setItemChecked(pos, false);
         var item = (ContactItemView) view;
         item.markSelected(false);
         return true;
@@ -205,17 +194,21 @@ public abstract class ContactsFragment<T> extends ActionBox implements
         // TODO ACC: have a more available feedback for users to know which contacts are
         //  selected without having to scour the whole list.
         if (Permission.CONTACTS.has(requireContext())) {
-            var adapter = (CursorAdapter) mContactList.getAdapter();
-            return selectedContactsInternal(mContactList, adapter.getCursor());
+            Cursor cur = mCursorAdapter.getCursor();
+            if (cur == null || cur.isClosed()) {
+                return null;
+            }
+
+            return selectedContactsInternal(mCursorAdapter, cur);
         }
         return null;
     }
 
     @Nullable
-    protected abstract T selectedContactsInternal(ListView contactList, Cursor cur);
+    protected abstract T selectedContactsInternal(ContactCursorAdapter adapter, Cursor cur);
 
     @Nullable
-    protected final String multiSelectedCsv(ListView contactList, Cursor cur, int colIndex) {
+    protected final String multiSelectedCsv(ContactCursorAdapter adapter, Cursor cur, int colIndex) {
         int count = cur.getCount();
         if (count == 1) {
             cur.moveToFirst();
@@ -224,30 +217,38 @@ public abstract class ContactsFragment<T> extends ActionBox implements
 
         if (count > 1) {
             if (mHasMultiSelect) {
-                SparseBooleanArray selecteds = contactList.getCheckedItemPositions();
-                int selectedCount = selecteds.size();
-                if (selectedCount == 0) {
+                SparseBooleanArray selecteds = adapter.getCheckedItemPositions();
+                var validPositions = new ArrayList<Integer>();
+                for (int i = 0; i < selecteds.size(); ++i) {
+                    if (selecteds.valueAt(i)) {
+                        validPositions.add(selecteds.keyAt(i));
+                    }
+                }
+                if (validPositions.isEmpty()) {
                     return null;
                 }
 
-                int firstPos = selecteds.keyAt(0);
-                cur.moveToPosition(firstPos);
+                int firstPos = validPositions.get(0).intValue();
+                if (!cur.moveToPosition(firstPos)) {
+                    return null;
+                }
                 String firstContact = cur.getString(colIndex);
 
-                if (selectedCount == 1) {
+                if (validPositions.size() == 1) {
                     return firstContact;
                 }
 
                 var contacts = new StringBuilder(firstContact);
-                for (int i = 1; i < selectedCount; ++i) {
-                    int pos = selecteds.keyAt(i);
-                    cur.moveToPosition(pos);
-                    contacts.append(',').append(cur.getString(colIndex));
+                for (int i = 1; i < validPositions.size(); ++i) {
+                    int pos = validPositions.get(i).intValue();
+                    if (cur.moveToPosition(pos)) {
+                        contacts.append(',').append(cur.getString(colIndex));
+                    }
                 }
                 return contacts.toString();
             }
 
-            int pos = contactList.getCheckedItemPosition();
+            int pos = adapter.getCheckedItemPosition();
             if (cur.moveToPosition(pos)) {
                 return cur.getString(colIndex);
             }

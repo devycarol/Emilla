@@ -3,7 +3,6 @@ package net.emilla.contact.fragment;
 import static net.emilla.contact.adapter.ContactEmailAdapter.INDEX_ADDRESS;
 
 import android.database.Cursor;
-import android.widget.ListView;
 
 import androidx.annotation.Nullable;
 
@@ -21,8 +20,8 @@ public final class EmailFragment extends ContactsFragment<String> {
     }
 
     @Override @Nullable
-    protected String selectedContactsInternal(ListView contactList, Cursor cur) {
-        return multiSelectedCsv(contactList, cur, INDEX_ADDRESS);
+    protected String selectedContactsInternal(ContactCursorAdapter adapter, Cursor cur) {
+        return multiSelectedCsv(adapter, cur, INDEX_ADDRESS);
     }
 
     @Nullable

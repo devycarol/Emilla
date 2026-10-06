@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import net.emilla.R;
@@ -32,10 +31,6 @@ public final class AppsFragment extends ActionBox implements Gadget {
 
         var act = (AssistActivity) requireActivity();
         var recycler = (RecyclerView) view;
-
-        var manager = new LinearLayoutManager(act);
-        manager.setReverseLayout(true);
-        recycler.setLayoutManager(manager);
 
         var inflater = act.getLayoutInflater();
         mAdapter = ItemSearchAdapter.ofSorted(
