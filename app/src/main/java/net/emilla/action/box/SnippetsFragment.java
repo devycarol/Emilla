@@ -29,7 +29,7 @@ public final class SnippetsFragment extends ActionBox implements Gadget {
 
     private /*late*/ SharedPreferences mPrefs;
 
-    private ItemSearchAdapter<Snippet> mAdapter;
+    private ItemSearchAdapter<SnippetItem> mAdapter;
 
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
@@ -40,7 +40,7 @@ public final class SnippetsFragment extends ActionBox implements Gadget {
 
         var inflater = act.getLayoutInflater();
         mPrefs = act.getSharedPreferences();
-        mAdapter = Snippet.adapter(
+        mAdapter = SnippetItem.adapter(
             inflater,
             mPrefs,
             snippet -> act.take(Feedback.giveText(snippet.displayName, snippet.text(mPrefs)))
@@ -48,52 +48,29 @@ public final class SnippetsFragment extends ActionBox implements Gadget {
         recycler.setAdapter(mAdapter);
     }
 
-    public Feedback peek(String snippetLabel) {
-        Snippet snippet = mAdapter.preferredItem(snippetLabel);
-        return snippet != null
-            ? Feedback.giveText(snippet.displayName, snippet.text(mPrefs))
-            : Feedback.pend()
-        ;
-    }
-
     public Feedback copy(String snippetLabel) {
-        Snippet snippet = mAdapter.preferredItem(snippetLabel);
+        SnippetItem snippet = mAdapter.preferredItem(snippetLabel);
         if (snippet == null) {
             return Feedback.pend();
         }
 
         Clipboard.copy(requireContext(), snippet.text(mPrefs));
-        return Feedback.give();
-    }
-
-    public Feedback pop(String snippetLabel) {
-
-        Snippet snippet = mAdapter.preferredItem(snippetLabel);
-        if (snippet == null) {
-            return Feedback.pend();
-        }
-
-        var ctx = requireContext();
-        String text = snippet.text(mPrefs);
-        snippet.delete(ctx, mPrefs);
-        mAdapter.remove(snippet);
-        Clipboard.copy(ctx, text);
-        return Feedback.give();
+        return Feedback.selectInstruction();
     }
 
     public Feedback remove(String snippetLabel) {
-        Snippet snippet = mAdapter.preferredItem(snippetLabel);
+        SnippetItem snippet = mAdapter.preferredItem(snippetLabel);
         if (snippet == null) {
             return Feedback.pend();
         }
 
         snippet.delete(requireContext(), mPrefs);
         mAdapter.remove(snippet);
-        return Feedback.give();
+        return Feedback.selectInstruction();
     }
 
     public Feedback add(String snippetLabel, String text) {
-        var snippet = new Snippet(snippetLabel);
+        var snippet = new SnippetItem(snippetLabel);
         if (mAdapter.exactItem(snippetLabel) != null) {
             var act = (AssistActivity) requireActivity();
             var res = act.getResources();

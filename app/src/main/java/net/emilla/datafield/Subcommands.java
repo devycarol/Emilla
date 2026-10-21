@@ -2,7 +2,6 @@ package net.emilla.datafield;
 
 import androidx.annotation.StringRes;
 
-import net.emilla.annotation.internal;
 import net.emilla.command.ImeAction;
 import net.emilla.wadget.ActionSurface;
 
@@ -15,8 +14,12 @@ public final class Subcommands<A> implements DataDirective {
         mArray = array;
     }
 
-    @internal void choose(int choice) {
-        mChoice = choice;
+    public void rotate() {
+        mChoice = (mChoice + 1) % mArray.length;
+    }
+
+    public Subcommand<A> current() {
+        return mArray[mChoice];
     }
 
     public A get(ActionSurface surface) {

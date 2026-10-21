@@ -74,7 +74,7 @@
         <item>clip</item>
         <item>cp</item>
     </string-array>
-    <string-array name="aliases_snippets">
+    <string-array name="aliases_snippet">
         <item>snippet</item>
         <item>snip</item>
         <item>stash</item>

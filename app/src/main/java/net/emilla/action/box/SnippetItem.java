@@ -13,21 +13,21 @@ import net.emilla.util.Toasts;
 
 import java.util.function.Consumer;
 
-public final class Snippet extends SearchItem {
-    public Snippet(String name) {
+public final class SnippetItem extends SearchItem {
+    public SnippetItem(String name) {
         super(name);
     }
 
-    @internal static ItemSearchAdapter<Snippet> adapter(
+    @internal static ItemSearchAdapter<SnippetItem> adapter(
         LayoutInflater inflater,
         SharedPreferences prefs,
-        Consumer<Snippet> itemClickAction
+        Consumer<SnippetItem> itemClickAction
     ) {
-        return new ItemSearchAdapter<Snippet>(
+        return new ItemSearchAdapter<SnippetItem>(
             inflater,
             SettingVals.snippets(prefs),
             itemClickAction,
-            Snippet[]::new
+            SnippetItem[]::new
         );
     }
 

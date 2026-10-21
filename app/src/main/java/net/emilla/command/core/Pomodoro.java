@@ -41,12 +41,14 @@ final class Pomodoro extends EmillaCommand {
     private final Subcommands<PomoAction> mSubcommands = new Subcommands<>(
         new DataSubcommand<>(
             Work::new,
+            R.string.action_work,
             R.drawable.ic_work,
             ImeAction.DO,
             R.string.data_hint_memo
         ),
         new DataSubcommand<>(
             Break::new,
+            R.string.action_break,
             R.drawable.ic_break,
             ImeAction.DO,
             R.string.data_hint_memo

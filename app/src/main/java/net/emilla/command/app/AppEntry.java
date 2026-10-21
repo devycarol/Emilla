@@ -23,6 +23,7 @@ import net.emilla.R;
 import net.emilla.command.Params;
 import net.emilla.config.Aliases;
 import net.emilla.config.SettingVals;
+import net.emilla.datafield.Subcommand;
 import net.emilla.lang.Lang;
 import net.emilla.sort.SearchItem;
 import net.emilla.util.Apps;
@@ -36,7 +37,6 @@ import java.util.Set;
 public final class AppEntry extends SearchItem implements Params {
     public static AppEntry from(PackageManager pm, ResolveInfo resolveInfo) {
         ActivityInfo activityInfo = resolveInfo.activityInfo;
-
         return new AppEntry(
             pm,
             activityInfo.loadLabel(pm).toString(),
@@ -83,8 +83,12 @@ public final class AppEntry extends SearchItem implements Params {
     }
 
     @Override
-    public String title(Resources res) {
-        return Lang.colonConcat(res, displayName, instruction());
+    public String title(Resources res, @Nullable Subcommand<?> subcommand) {
+        String name = subcommand != null
+            ? Lang.wordConcat(res, displayName, subcommand.name())
+            : displayName
+        ;
+        return Lang.colonConcat(res, name, instruction());
     }
 
     @StringRes

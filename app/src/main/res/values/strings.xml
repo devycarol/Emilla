@@ -78,6 +78,7 @@
     <string name="spoken_description_submit_command">Submit command</string>
     <string name="spoken_description_show_data">Show data field</string>
     <string name="spoken_description_hide_data">Hide data field</string>
+    <string name="spoken_description_switch_subcommand">Switch subcommand</string>
     <string name="welcome_message">Hello!</string>
 
     <!-- Setting category Titles -->
@@ -153,7 +154,7 @@
     <string name="command_notify">Notify</string>
     <string name="command_setting">Setting</string>
     <string name="command_copy" translatable="false">@android:string/copy</string>
-    <string name="command_snippets">Snippets</string>
+    <string name="command_snippet">Snippet</string>
     <string name="command_share">Share</string>
     <string name="command_torch">Torch</string>
     <string name="command_info">Info</string>
@@ -203,8 +204,6 @@
     <!-- Generic instruction for message text -->
     <string name="instruction_message">message</string>
     <string name="instruction_app">launch</string>
-    <string name="instruction_app_send">send</string>
-    <string name="instruction_app_search">search</string>
     <!-- Generic instruction for email apps -->
     <string name="instruction_app_email">email body</string>
     <!-- Generic instruction for code issues -->
@@ -236,7 +235,7 @@
     <string name="summary_notify">Set notification reminders</string>
     <string name="summary_setting">Search and change system settings</string>
     <string name="summary_copy">Copy text and files</string>
-    <string name="summary_snippets">Stash text for later use</string>
+    <string name="summary_snippet">Stash text for later use</string>
     <string name="summary_share">Send text, images, and files to your apps</string>
     <string name="summary_torch">Toggle the flashlight</string>
     <string name="summary_info">View application details</string>
@@ -473,7 +472,7 @@
         it out of your way.
     </string>
     <!-- "Stash text for later use" -->
-    <string name="manual_snippets">
+    <string name="manual_snippet">
         Snippet text will be copied to your clipboard. You can specify a snippet by name in the
         instruction.\n
         \n
@@ -593,6 +592,19 @@
         \n
         Tasker\'s Misc &gt; Allow External Access setting is required.
     </string>
+
+    <string name="action_send">send</string>
+    <string name="action_search">search</string>
+    <string name="action_view">view</string>
+    <string name="action_add">add</string>
+    <string name="action_copy">copy</string>
+    <string name="action_edit">edit</string>
+    <string name="action_delete">delete</string>
+    <string name="action_share">share</string>
+    <string name="action_work">work</string>
+    <string name="action_break">break</string>
+    <string name="action_list">list</string>
+    <string name="action_run">run</string>
 
     <!-- Locale-sensitive grammars. For instance, English words are space-separated but Chinese characters aren't. -->
     <!-- Please let me know if your locale requires more nuance for this. -->

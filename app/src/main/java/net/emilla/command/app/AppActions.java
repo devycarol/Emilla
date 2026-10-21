@@ -70,12 +70,10 @@ public final class AppActions {
     }
 
     public int instruction() {
-        if (hasSend()) {
-            return R.string.instruction_app_send;
+        if (hasSend() || hasSearch()) {
+            return R.string.instruction_text;
         }
-        if (hasSearch()) {
-            return R.string.instruction_app_search;
-        }
+
         // TODO: account for multiple actions
         return R.string.instruction_app;
     }
@@ -85,9 +83,11 @@ public final class AppActions {
         if (hasSend()) {
             return R.string.summary_app_send;
         }
+
         if (hasSearch()) {
             return R.string.summary_app_search;
         }
+
         // TODO: account for multiple actions
         return R.string.summary_app;
     }
@@ -97,15 +97,19 @@ public final class AppActions {
         if (isTasker()) {
             return R.string.manual_app_tasker;
         }
+
         if (hasMultilineSend()) {
             return R.string.manual_app_send_data;
         }
+
         if (hasSend()) {
             return R.string.manual_app_send;
         }
+
         if (hasSearch()) {
             return R.string.manual_app_search;
         }
+
         // TODO: account for multiple actions
         return R.string.manual_app;
     }

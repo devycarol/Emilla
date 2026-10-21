@@ -142,7 +142,13 @@ public abstract class EmillaCommand {
     }
 
     public final CharSequence title(Resources res) {
-        return mParams.title(res);
+        return mParams.title(
+            res,
+            this.dataDirective() instanceof Subcommands<?> subcommands
+                ? subcommands.current()
+                : null
+            //
+        );
     }
 
     public final ActionIcon actionIcon(Context ctx) {

@@ -50,16 +50,28 @@ final class Contact extends EmillaCommand {
         = ContactCardsFragment.newInstance()
     ;
     private final Subcommands<ContactAction> mSubcommands = new Subcommands<>(
-        new IdSubcommand<>(Id.VIEW, R.drawable.ic_view, ImeAction.GO),
+        new IdSubcommand<>(
+            Id.VIEW,
+            R.string.action_view,
+            R.drawable.ic_view,
+            ImeAction.GO
+        ),
         new DataSubcommand<>(
             Create::new,
+            R.string.action_add,
             R.drawable.ic_add,
             ImeAction.GO,
             R.string.data_hint_contact
         ),
-        new IdSubcommand<>(Id.EDIT, R.drawable.ic_edit, ImeAction.GO),
+        new IdSubcommand<>(
+            Id.EDIT,
+            R.string.action_edit,
+            R.drawable.ic_edit,
+            ImeAction.GO
+        ),
         new DataSubcommand<>(
             Share::new,
+            R.string.action_share,
             R.drawable.ic_share,
             ImeAction.SEND,
             R.string.data_hint_message

@@ -16,7 +16,7 @@ import net.emilla.action.NoAction;
 import net.emilla.action.PlayPause;
 import net.emilla.action.QuickAction;
 import net.emilla.action.SelectAll;
-import net.emilla.action.box.Snippet;
+import net.emilla.action.box.SnippetItem;
 import net.emilla.activity.AssistActivity;
 import net.emilla.chime.Chime;
 import net.emilla.chime.Chimer;
@@ -231,10 +231,10 @@ public enum SettingVals {;
         prefs.edit().remove(NOTE_FOLDER).apply();
     }
 
-    public static Snippet[] snippets(SharedPreferences prefs) {
+    public static SnippetItem[] snippets(SharedPreferences prefs) {
         return prefs.getStringSet("snippets", defaultSnippets()).stream()
-            .map(Snippet::new)
-            .toArray(Snippet[]::new)
+            .map(SnippetItem::new)
+            .toArray(SnippetItem[]::new)
         ;
     }
 

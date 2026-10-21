@@ -16,14 +16,12 @@ import net.emilla.datafield.IdSubcommand;
 import net.emilla.datafield.Subcommands;
 import net.emilla.wadget.ActionSurface;
 
-final class Snippets extends EmillaCommand {
+final class Snippet extends EmillaCommand {
     private sealed interface SnippetAction permits Id, Edit {
     }
 
     private enum Id implements SnippetAction {
         COPY,
-        CUT,
-        VIEW,
         // Todo: 'rename'
         DELETE,
     }
@@ -32,22 +30,31 @@ final class Snippets extends EmillaCommand {
     }
 
     private final Subcommands<SnippetAction> mSubcommands = new Subcommands<>(
-        new IdSubcommand<>(Id.COPY, R.drawable.ic_copy, ImeAction.DO),
+        new IdSubcommand<>(
+            Id.COPY,
+            R.string.action_copy,
+            R.drawable.ic_copy,
+            ImeAction.DO
+        ),
         new DataSubcommand<>(
             Edit::new,
+            R.string.action_edit,
             R.drawable.ic_edit,
             ImeAction.DO,
             R.string.data_hint_text
         ),
-        new IdSubcommand<>(Id.CUT, R.drawable.ic_cut, ImeAction.DO),
-        new IdSubcommand<>(Id.VIEW, R.drawable.ic_view, ImeAction.DO),
-        new IdSubcommand<>(Id.DELETE, R.drawable.ic_delete, ImeAction.DO)
+        new IdSubcommand<>(
+            Id.DELETE,
+            R.string.action_delete,
+            R.drawable.ic_delete,
+            ImeAction.DO
+        )
     );
     private final SnippetsFragment mSnippetsFragment
         = SnippetsFragment.newInstance()
     ;
 
-    @internal Snippets(ActionSurface surface) {
+    @internal Snippet(ActionSurface surface) {
         super(surface, CoreEntry.SNIPPETS);
     }
 
@@ -82,9 +89,7 @@ final class Snippets extends EmillaCommand {
             case Id id -> switch (id) {
                 // Todo: watch for the stupid error requiring this nested switch
                 //  to be fixed
-                case VIEW -> mSnippetsFragment.peek(label);
                 case COPY -> mSnippetsFragment.copy(label);
-                case CUT -> mSnippetsFragment.pop(label);
                 case DELETE -> mSnippetsFragment.remove(label);
             };
             case Edit(@Nullable String text) -> text != null

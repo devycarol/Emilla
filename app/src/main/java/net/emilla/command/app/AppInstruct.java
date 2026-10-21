@@ -45,12 +45,14 @@ final class AppInstruct extends AppCommand {
                 mDataDirective = new Subcommands<AppAction>(
                     new DataSubcommand<>(
                         Send::new,
+                        R.string.action_send,
                         R.drawable.ic_send,
                         ImeAction.SEND,
                         sendDataHint
                     ),
                     new IdSubcommand<>(
                         Id.SEARCH,
+                        R.string.action_search,
                         R.drawable.ic_search,
                         ImeAction.SEARCH
                     )
@@ -61,6 +63,25 @@ final class AppInstruct extends AppCommand {
         } else {
             mDataDirective = null;
         }
+    }
+
+    @Override
+    public DataDirective dataDirective() {
+        return mDataDirective;
+    }
+
+    @Override
+    protected Feedback run(ActionSurface surface) {
+        return switch (mDataDirective) {
+            case DataField __ when surface.dataText() instanceof String message
+                -> send(message)
+            ;
+            case Subcommands<?> subcommands
+                when (AppAction) subcommands.get(surface)
+                instanceof Send(@Nullable String text) && text != null
+            -> send(text);
+            case null, default -> super.run(surface);
+        };
     }
 
     @Override

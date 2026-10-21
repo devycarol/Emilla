@@ -3,6 +3,9 @@ package net.emilla.command;
 import android.content.Context;
 import android.content.res.Resources;
 
+import androidx.annotation.Nullable;
+
+import net.emilla.datafield.Subcommand;
 import net.emilla.widget.ActionIcon;
 
 public interface Params {
@@ -17,7 +20,7 @@ public interface Params {
     ///
     /// @param res can be used to retrieve the title from string resources.
     /// @return the command's slightly detailed title.
-    CharSequence title(Resources res);
+    CharSequence title(Resources res, @Nullable Subcommand<?> subcommand);
     /// The command's icon for the submit button.
     ///
     /// @return the command's icon drawable.

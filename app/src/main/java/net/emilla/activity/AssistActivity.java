@@ -52,6 +52,10 @@ import net.emilla.content.retrieve.FilesRetriever;
 import net.emilla.content.retrieve.MediaRetriever;
 import net.emilla.content.retrieve.TextFileCreator;
 import net.emilla.databinding.AssistActivityBinding;
+import net.emilla.datafield.DataDirective;
+import net.emilla.datafield.DataField;
+import net.emilla.datafield.Subcommand;
+import net.emilla.datafield.Subcommands;
 import net.emilla.file.Folder;
 import net.emilla.lang.Lang;
 import net.emilla.permission.PermissionRetriever;
@@ -140,7 +144,10 @@ public final class AssistActivity
             }
         });
         mBinding.dataButton.setOnClickListener(v -> {
-            if (mBinding.dataFieldFrame.getVisibility() != View.VISIBLE) {
+            if (mCommand.dataDirective() instanceof Subcommands<?> subcommands) {
+                subcommands.rotate();
+                updateSubcommandState(subcommands);
+            } else if (mBinding.dataFieldFrame.getVisibility() != View.VISIBLE) {
                 focusDataField();
             } else {
                 hideDataField();
@@ -159,6 +166,7 @@ public final class AssistActivity
         mCommandMap = EmillaCommand.map(prefs, mVm.res, pm, mVm.apps);
         mCommand = mCommandMap.getDefault(this);
         mCommand.load(this);
+        updateDataDirectiveState();
     }
 
     private void setupCommandField() {
@@ -213,7 +221,7 @@ public final class AssistActivity
                     cmd.load(act);
                 }
 
-                boolean dataAvailable = noCommand || mCommand.dataHint() != 0;
+                boolean dataAvailable = noCommand || mCommand.dataDirective() != null;
                 if (dataAvailable != mVm.dataAvailable) {
                     mVm.dataAvailable = dataAvailable;
                     if (dataAvailable) {
@@ -232,6 +240,7 @@ public final class AssistActivity
                         );
                     }
                 }
+                updateDataDirectiveState();
             }
         }
 
@@ -282,14 +291,83 @@ public final class AssistActivity
         mBinding.dataField.requestFocus();
     }
 
+    private void updateDataDirectiveState() {
+        DataDirective directive = mVm.noCommand
+            ? null
+            : mCommand.dataDirective()
+        ;
+        switch (directive) {
+            case Subcommands<?> subcommands -> {
+                mBinding.dataButton.setContentDescription(
+                    getResources().getString(
+                        R.string.spoken_description_switch_subcommand
+                    )
+                );
+                updateSubcommandState(subcommands);
+            }
+            case DataField dataField -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    mBinding.dataButton.setStateDescription(null);
+                }
+                if (mVm.dataVisible) {
+                    showDataField();
+                } else {
+                    hideDataField();
+                }
+            }
+            case null, default -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    mBinding.dataButton.setStateDescription(null);
+                }
+                mBinding.dataFieldFrame.setVisibility(View.GONE);
+                mVm.dataVisible = false;
+                mBinding.dataButton.setIcon(
+                    new SymbolIcon(R.drawable.ic_show_data)
+                );
+                mBinding.dataButton.setContentDescription(
+                    getResources().getString(
+                        R.string.spoken_description_show_data
+                    )
+                );
+            }
+        }
+    }
+
+    private void updateSubcommandState(Subcommands<?> subcommands) {
+        mBinding.titleText.setText(mCommand.title(getResources()));
+        Subcommand<?> subcommand = subcommands.current();
+        mBinding.dataButton.setIcon(new SymbolIcon(subcommand.icon()));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            mBinding.dataButton.setStateDescription(
+                getResources().getString(subcommand.name())
+            );
+        }
+        if (subcommand.usesData()) {
+            mBinding.dataFieldFrame.setVisibility(View.VISIBLE);
+            mBinding.dataField.requestFocus();
+            mVm.dataVisible = true;
+            updateDataHint();
+            onDecreaseActionOverflow(mBinding.actionsContainer.getChildCount());
+        } else {
+            mBinding.commandField.requestFocus();
+            mBinding.dataFieldFrame.setVisibility(View.GONE);
+            mVm.dataVisible = false;
+            onIncreaseActionOverflow(
+                mBinding.actionsContainer.getChildCount() + 1
+            );
+        }
+    }
+
     private void showDataField() {
         mBinding.dataFieldFrame.setVisibility(View.VISIBLE);
         mVm.dataVisible = true;
-        mBinding.dataButton.setIcon(new SymbolIcon(R.drawable.ic_hide_data));
-        var res = getResources();
-        mBinding.dataButton.setContentDescription(
-            res.getString(R.string.spoken_description_hide_data)
-        );
+        if (!(mCommand.dataDirective() instanceof Subcommands<?>)) {
+            mBinding.dataButton.setIcon(new SymbolIcon(R.drawable.ic_hide_data));
+            var res = getResources();
+            mBinding.dataButton.setContentDescription(
+                res.getString(R.string.spoken_description_hide_data)
+            );
+        }
         onDecreaseActionOverflow(mBinding.actionsContainer.getChildCount());
     }
 
@@ -297,11 +375,13 @@ public final class AssistActivity
         mBinding.commandField.requestFocus();
         mBinding.dataFieldFrame.setVisibility(View.GONE);
         mVm.dataVisible = false;
-        mBinding.dataButton.setIcon(new SymbolIcon(R.drawable.ic_show_data));
-        var res = getResources();
-        mBinding.dataButton.setContentDescription(
-            res.getString(R.string.spoken_description_show_data)
-        );
+        if (!(mCommand.dataDirective() instanceof Subcommands<?>)) {
+            mBinding.dataButton.setIcon(new SymbolIcon(R.drawable.ic_show_data));
+            var res = getResources();
+            mBinding.dataButton.setContentDescription(
+                res.getString(R.string.spoken_description_show_data)
+            );
+        }
         onIncreaseActionOverflow(mBinding.actionsContainer.getChildCount() + 1);
     }
 

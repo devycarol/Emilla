@@ -19,6 +19,7 @@ import net.emilla.command.ImeAction;
 import net.emilla.command.Params;
 import net.emilla.config.Aliases;
 import net.emilla.config.SettingVals;
+import net.emilla.datafield.Subcommand;
 import net.emilla.lang.Lang;
 import net.emilla.util.Features;
 import net.emilla.widget.SymbolIcon;
@@ -68,7 +69,7 @@ public enum CoreEntry implements Params {
     POMODORO(Pomodoro::new, R.string.command_pomodoro, R.array.aliases_pomodoro, R.string.instruction_pomodoro, R.drawable.ic_pomodoro, R.string.summary_pomodoro, R.string.manual_pomodoro, ImeAction.DO),
     NOTIFY(Notify::new, R.string.command_notify, R.array.aliases_notify, R.string.instruction_title, R.drawable.ic_notify, R.string.summary_notify, R.string.manual_notify, ImeAction.DO),
     COPY(Copy::new, R.string.command_copy, R.array.aliases_copy, R.string.instruction_text, R.drawable.ic_copy, R.string.summary_copy, R.string.manual_copy, ImeAction.DO),
-    SNIPPETS(Snippets::new, R.string.command_snippets, R.array.aliases_snippets, R.string.instruction_name_label, R.drawable.ic_snippets, R.string.summary_snippets, R.string.manual_snippets, ImeAction.DO),
+    SNIPPETS(Snippet::new, R.string.command_snippet, R.array.aliases_snippet, R.string.instruction_name_label, R.drawable.ic_snippet, R.string.summary_snippet, R.string.manual_snippet, ImeAction.DO),
     SETTING(Setting::new, R.string.command_setting, R.array.aliases_setting, R.string.instruction_setting, R.drawable.ic_settings, R.string.summary_setting, R.string.manual_setting, ImeAction.DO, true),
     ROLL(Roll::new, R.string.command_roll, R.array.aliases_roll, R.string.instruction_roll, R.drawable.ic_roll, R.string.summary_roll, R.string.manual_roll, ImeAction.DO),
     INFO(Info::new, R.string.command_info, R.array.aliases_info, R.string.instruction_choose_app, R.drawable.ic_info, R.string.summary_info, R.string.manual_info, ImeAction.GO),
@@ -161,7 +162,14 @@ public enum CoreEntry implements Params {
     }
 
     @Override
-    public final CharSequence title(Resources res) {
+    public final CharSequence title(
+        Resources res,
+        @Nullable Subcommand<?> subcommand
+    ) {
+        String name = subcommand != null
+            ? Lang.wordConcat(res, this.name, subcommand.name())
+            : res.getString(this.name)
+        ;
         return Lang.colonConcat(res, name, instruction);
     }
 

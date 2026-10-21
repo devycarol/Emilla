@@ -12,7 +12,6 @@ import net.emilla.activity.AssistActivity;
 import net.emilla.annotation.internal;
 import net.emilla.command.ImeAction;
 import net.emilla.datafield.DataDirective;
-import net.emilla.datafield.DataField;
 import net.emilla.datafield.DataSubcommand;
 import net.emilla.datafield.IdSubcommand;
 import net.emilla.datafield.Subcommands;
@@ -42,11 +41,17 @@ final class Tasker extends AppCommand {
     private final Subcommands<TaskerAction> mSubcommands = new Subcommands<>(
         new DataSubcommand<>(
             Run::new,
+            R.string.action_run,
             R.drawable.ic_command,
             ImeAction.DO,
             R.string.data_hint_parameters
         ),
-        new IdSubcommand<>(Id.LIST, R.drawable.ic_list, ImeAction.DO)
+        new IdSubcommand<>(
+            Id.LIST,
+            R.string.action_list,
+            R.drawable.ic_list,
+            ImeAction.DO
+        )
     );
 
     @internal Tasker(ActionSurface surface, AppEntry appEntry) {
@@ -57,21 +62,24 @@ final class Tasker extends AppCommand {
 
     @Override
     public DataDirective dataDirective() {
-        return new DataField(R.string.data_hint_parameters);
+        return mSubcommands;
     }
 
     @Override
     protected Feedback run(ActionSurface surface) {
-        String params = surface.dataText();
-        return params != null
-            ? trySearchRun(surface, "", params)
-            : super.run(surface)
-        ;
+        return run(surface, "");
     }
 
     @Override
     protected Feedback run(ActionSurface surface, String task) {
-        return trySearchRun(surface, task, surface.dataText());
+        return switch (mSubcommands.get(surface)) {
+            case Run(@Nullable String params) -> trySearchRun(surface, task, params);
+            case Id id -> switch (id) {
+                // Todo: watch for the stupid error requiring this nested switch
+                //  to be fixed
+                case LIST -> trySearchRun(surface, "", null);
+            };
+        };
     }
 
     private Feedback trySearchRun(
