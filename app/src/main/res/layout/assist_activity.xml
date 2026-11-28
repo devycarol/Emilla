@@ -82,20 +82,23 @@
         <FrameLayout
             android:id="@+id/data_button_frame"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:background="?attr/colorBackgroundFloating"
             android:paddingHorizontal="@dimen/margin_narrow"
             android:paddingTop="@dimen/margin_narrow"
             app:layout_constraintBottom_toTopOf="@id/command_container"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_min="wrap"
+            app:layout_constraintTop_toTopOf="@id/data_field_frame"
+            app:layout_constraintVertical_bias="1.0"
         >
-            <!--todo: the data button doesn't grow when the data field gets tall -->
             <net.emilla.widget.ActionButton
                 android:id="@+id/data_button"
                 android:layout_width="@dimen/width_action"
-                android:layout_height="@dimen/width_action"
+                android:layout_height="match_parent"
                 android:background="@drawable/bg_action_button"
                 android:contentDescription="@string/spoken_description_show_data"
+                android:minHeight="@dimen/width_action"
                 android:padding="@dimen/action_button_padding"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_show_data"
